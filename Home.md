@@ -59,7 +59,7 @@ You can refer last-time value of arbitrary node.
 Nodes whose last-time value is referred by others should be defined with `init` specification.
 ```
 node init[0] x = x@last + 1
-node dx from[x@last as lastX, x] = lastX - x
+node from[x@last as lastX, x] dx = lastX - x
 ```
 
 You can use pattern match at left-side value of node-definition.
