@@ -207,11 +207,11 @@ data x = {
 
 If-expression is also supported:
 ```
-data f(a) = if a == 0 then -1 else 1
+func f(a) = if a == 0 then -1 else 1
 ```
 And this is just syntax sugar of:
 ```
-data f(a) = a == 0 of True -> -1, False -> 1
+func f(a) = a == 0 of True -> -1, False -> 1
 ```
 
 ## PrimType and PrimFunc
