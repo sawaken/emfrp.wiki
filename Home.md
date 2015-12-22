@@ -1,17 +1,17 @@
 # Introduction To Emfrp
 
 ## Emfrp's purpose
-Fran, Yampa, Elm, and other existing Haskell-oriented FRP solutions abstract time-varing value as kind of Monad, Functor, etc...
+Fran, Yampa, Elm, and other existing Haskell-oriented FRP solutions abstract time-varying value as a kind of Monad, Functor, etc...
 And they sometimes use directed-graph to explain how to work their structure.
 
 But (I consider that) FRP's essence doesn't rely on complicated functional (mathmatical) abstraction.
-What FRP essentially wants to do is just describing dependencies of time-varing value as directed-graph.
+What FRP essentially wants to do is just describing dependencies of time-varying value as directed-graph.
 
 Emfrp abstracts whole-program as directed-graph from scratch by:
-* regarding time-varing value as node(vertex) and
-* regarding property of one time-varing value is determined by other time-varing values as directed-edge.
+* regarding time-varying value as node(vertex) and
+* regarding property that one time-varying value is determined by other time-varying values as directed-edge.
 
-This simple style FRP is suitable for systems on the constraint architecture such as microcomputer.
+This simple style FRP is suitable for systems on the constraint architecture such as microcomputers.
 Emfrp is a more simple and intuitive FRP solution for small embedded systems.
 
 ## Emfrp's features
@@ -38,9 +38,9 @@ out a : Int, b : Int
 ```
 
 ### node definition
-This defines time-varing value as node of directed-graph by specifying it's parant(s) node or input.
+This defines time-varying value as node of directed-graph by specifying it's parant(s) node or input.
 In following example, node `c` is defined as
-(time-varing value of node `a`) + (time-varing value of node `b`).
+(time-varying value of node `a`) + (time-varying value of node `b`).
 ```
 node from[a, b] c = a + b
 ```
@@ -364,6 +364,6 @@ $ ./a.out
 ```
 
 ### Compile & Execute on microcomputer
-Almost the same.
+Do almost the same with above.
 Just write IO code in `MyModuleMain.c` as suitable for your embedded system.
 And compile C-programs by your embedded system's C-Compiler.
