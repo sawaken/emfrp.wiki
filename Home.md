@@ -51,7 +51,7 @@ Or you can omit whole of `from` specification.
 Thus, following three node-definition have same semantics.
 ```
 node from[a, b] c = a + b
-node from[a as x, b as y] = x + y
+node from[a as x, b as y] c = x + y
 node c = a + b
 ```
 
