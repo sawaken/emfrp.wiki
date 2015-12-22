@@ -31,13 +31,10 @@ Type-specification follwing `:` is required for Input-definition.
 module MyModule
 in x : Int, y : Int
 out a, b
-~~~
 ```
 You can optionally attach a type-annotation for a output-definition by same way with Input.
 ```
-~~~
 out a : Int, b : Int
-~~~
 ```
 
 ### node definition
@@ -258,7 +255,7 @@ But currently (as of v0.0.1), module is only used as program's main-file.
 ## Emfrp Interpreter
 
 ### Hello World?
-```sh
+```
 $ emfrpi
 emfrpi:001> type HW = HelloWorld
 emfrpi:002> HelloWorld
@@ -269,7 +266,7 @@ You can use statement of `data`, `func`, `type` on emfrpi.
 If you input an expression, emfrpi evaluates it and prints evaluated value with type on emfrpi console.
 
 ### Load Module/Material
-```sh
+```
 $ emfrpi ./MyModule.mfrp
 ```
 Definitions on `MyModule.mfrp` is now available on emfrpi console.
@@ -317,7 +314,7 @@ func ++(a, b) = a + b
 This special form of comment is called as embedded-command.
 By using `:assert-XXX` as embedded-command, you can make automated tests.
 You can execute embedded-commands by typing `:exec-embedded-commands` on emfrpi.
-```sh
+```
 $ emfrpi ./MyMaterial.mfrp
 emfrpi:001> :exec-embedded-commands
 Assertion failed
