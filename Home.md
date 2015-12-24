@@ -68,6 +68,14 @@ You can use pattern match at left-side value of node-definition.
 node init[(0, 0)] (x, y) as pos = if flag then pos@last else (x@last + 1, y@last + 1)
 ```
 
+### newnode definition
+This defines nodes in a way of instantiating the other Module.
+```
+node x = inp + 1
+newnode a, b = SubModule(x, x + 1)
+```
+A bit more detailed example is shown later (in Module/Material section).
+
 ### type definition
 This defines polymorphic algebraic data type.
 But note that defining recursive data type is not allowed in Emfrp.
@@ -250,7 +258,23 @@ node y = foofoo(x)
 ```
 
 Module is used for the purpose of modularizing FRP.
-But currently (as of v0.0.1), module is only used as program's main-file.
+Module acts as unit of whole FRP program and also you can instantiate other Modules by newnode-definition.
+```
+# MainModule.mfrp
+module MainModule in x : Int out a, b, c, d use Std
+newnode a, b = SubModule(x, x + 1)
+newnode c, d = SubModule(x, x + 2)
+```
+```
+# Submodule.mfrp
+module SubModule
+in x : Int, y : Int
+out sum, pro
+use Std
+
+node sum = x + y
+node pro = x * y
+```
 
 ## Emfrp Interpreter
 
