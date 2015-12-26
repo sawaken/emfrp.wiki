@@ -20,7 +20,6 @@ In this page, I simply compare how to handle time-varying values in Elm and Emfr
 (Elm and Emfrp call time-varying value as Signal and Node respectively.)
 
 ## Defining unstatefull Signal/Node
-
 * In Elm:
 ```
 f x = x * 2
@@ -49,44 +48,91 @@ node inputNode = 1
 node init[0] x = x@last + inputNode
 ```
 
-## Instantiating Signal/Node from stationery
+## Defining input Signal/Node
+* In Elm, all input signals from Web-browsers are pre-defined.
+There is also `port` syntax to use arbitrary input written in JavaScript in Elm.
+```
+port myInput : Signal Int
+```
+
+```
+myapp.ports.myInput.send(0)
+```
+
+* In Emfrp, because arbitrary embedded-systems' input cannot be pre-defined,
+user must define application's input and write input-getting code in C-language.
+```
+module MyModule in x : Int, y : Int out o use Std
+```
+
+```
+void Input(int* x, int* y) {
+  *x = GP0;
+  *y = GP1;
+}
+```
+
+## Defining output Signal/Node
+* In Elm, output signal is a signal which is assigned global value named `main`.
+Type of output is object representing GUI-object and automatically processed by Elm's runtime system.
+```
+main = lift show x
+```
+
+* In Emfrp, output is nodes which are nominated on module-definition with `out` keyword.
+Type of output is arbitrary and user needs to write output-process code in C-language.
+```
+module MyModule in x : Int out a, b use Std
+
+node a = x + 1
+node b = x + 2
+```
+
+```
+void Output(int* a, int* b) {
+  GP0 = *a;
+  GP1 = *b;
+}
+```
+
+## Instantiating Signal/Node from template
 * In Elm, Signal is semi-first-class object and can appear on function' returning value or argument values.
 So user can define function which generates Signal with arbitrary template.
 ```
-Stationery: function returning signal
+Template: function returning signal
 Instantiating: function-applying
 ```
 
 ```
-stationery : Signal Int -> Int -> Signal Int
-stationery s n = lift (+n) s
+myTemplate : Signal Int -> Int -> Signal Int
+myTemplate s n = lift (+n) s
 ```
 
 ```
 s1 = constant 1
 s2 = constant 2
-x = stationery s1 100
-y = stationery s2 200
+x = myTemplate s1 100
+y = myTemplate s2 200
 ```
 
 * In Emfrp, Node is not first-class. So user cannot define function on which Node appears.
 Alternatively, Emfrp provides method of modularizing Node-tree and instantiating it.
 ```
-Stationery: module
+MyTemplate: module
 Instantiating: newnode-definition
 ```
 
 ```
-# Stationery.mfrp
-module Stationery in a : Int, b : Int out x : Int use Std
+# MyTemplate.mfrp
+module MyTemplate in a : Int, b : Int out x : Int use Std
 node x = a + b
 ```
 
 ```
 node n1 = 1
 node n2 = 2
-newnode x = Stationery(n1, 100)
-newnode y = Stationery(n2, 200)
+newnode x = MyTemplate(n1, 100)
+newnode y = MyTemplate(n2, 200)
 ```
 
 ## Sampling last-time value of arbitrary Signal/Node
