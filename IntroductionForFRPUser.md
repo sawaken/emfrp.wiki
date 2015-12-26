@@ -266,7 +266,7 @@ newnode a, b = SubModule(x, x + 1)
 newnode c, d = SubModule(x, x + 2)
 ```
 ```
-# Submodule.mfrp
+# SubModule.mfrp
 module SubModule
 in x : Int, y : Int
 out sum, pro
