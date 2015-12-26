@@ -118,7 +118,7 @@ y = myTemplate s2 200
 * In Emfrp, Node is not first-class. So user cannot define function on which Node appears.
 Alternatively, Emfrp provides method of modularizing Node-tree and instantiating it.
 ```
-MyTemplate: module
+Template: module
 Instantiating: newnode-definition
 ```
 
