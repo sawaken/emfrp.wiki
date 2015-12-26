@@ -1,4 +1,4 @@
-# Introduction To Emfrp
+# Introduction To Emfrp (for FRP users)
 
 ## Emfrp's purpose
 Fran, Yampa, Elm, and other existing Haskell-oriented FRP solutions abstract time-varying value as a kind of Monad, Functor, etc...
