@@ -39,6 +39,3 @@ So it is about 10 to 100 for practical applications. This may be ignorable.
 ### Runtime-process (evaluating nodes)
 This costs time relative to number of nodes.
 There are no un-ignorable overheads.
-
-## Bench mark (case of non-optimized)
-As a reference, I show analysis of compiled C code by current version of Emfrp compiler which doesn't do almost optimizing.
