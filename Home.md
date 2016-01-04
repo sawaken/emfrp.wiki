@@ -22,3 +22,4 @@
 ![sample source code and product](https://github.com/sawaken/emfrp/wiki/images/top.jpg)
 * Short commentary is in [here](https://github.com/sawaken/emfrp/wiki/Tutorial).
 * Application spec and source code is [here](https://github.com/sawaken/emfrp/tree/develop/examples/LCDClock).
+* Syntax highlight for Atom and TextMate is available from [here](https://github.com/sawaken/emfrp.tmbundle).
