@@ -201,7 +201,7 @@ To use non-complete patterns is not allowed.
 # invalid expression
 m of Just(x) -> x
 ```
-Note that checking non-completeness of patterns is not implemented currently (as of v0.0.1).
+Note that checking non-completeness of patterns is not implemented currently (as of v0.1.1).
 
 ### Let-expression and If-expression
 You can define local-value by Let-expression.

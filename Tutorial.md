@@ -103,7 +103,7 @@ Let's make digital clock application such as:
 
 (More detailed application-spec is [here](https://github.com/sawaken/emfrp/tree/develop/examples/LCDClock).)
 
-In following explanation, if you have any question about Emfrp's syntax, see [Emfrp documentation](https://github.com/sawaken/emfrp/wiki/EmfrpDoc).
+In following explanation, if you have any questions about Emfrp's syntax, see [Emfrp documentation](https://github.com/sawaken/emfrp/wiki/EmfrpDoc).
 
 At first, define module's IO.
 ```
