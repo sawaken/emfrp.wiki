@@ -18,6 +18,6 @@
 * Tips
 * Recipes
 
-![sample source code and product](./images/top.jpg)
+![sample source code and product](https://github.com/sawaken/emfrp/wiki/images/top.jpg)
 * Short commentary is in [here](https://github.com/sawaken/emfrp/wiki/Tutorial).
 * Application spec and source code is [here](https://github.com/sawaken/emfrp/tree/develop/examples/LCDClock).
