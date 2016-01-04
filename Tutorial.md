@@ -100,6 +100,7 @@ By feeding inputs `1`, `2`, `3`..., you will see same output with former illustr
 Let's make digital clock application such as:
 
 <iframe width="350" height="600" src="https://www.youtube.com/embed/Fah2iJAaouo" frameborder="0" allowfullscreen></iframe>
+[https://www.youtube.com/watch?v=Fah2iJAaouo](https://www.youtube.com/watch?v=Fah2iJAaouo)
 
 (More detailed application-spec is [here](https://github.com/sawaken/emfrp/tree/develop/examples/LCDClock).)
 
