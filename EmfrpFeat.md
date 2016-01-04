@@ -9,7 +9,7 @@ For example, an embedded system developed in Java can use a library named *RxJav
 And if you can choice your favorite programming language, you can even use *Haskell* and its FRP libraries such as *Netwire* and *Sodium* to develop your embedded system with FRP.
 
 Thus, the word *small* here means being in environment on which only C/C++ language can be used without OS.
-And by limiting targets to *small* systems, it is possible to introduce more simple and overhead less FRP style to development of embedded systems by discarding likely (but unnecessary) FP's flexibility.
+And by limiting targets to *small* systems, it is possible to introduce more simple and overhead-less FRP style to development of embedded systems by discarding likely (but unnecessary) FP's flexibility.
 
 ## Emfrp's Position In FRP's Industry
 *Fran*, *Yampa*, *Elm*, and other existing Haskell-oriented FRP solutions have been trying to abstract time-varying values as instances of type-classes such as *Monad* and *Functor* to handle them in conventional functional-field.
