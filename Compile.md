@@ -60,4 +60,4 @@ And, following facts are able to say:
 So it is able to say that only three (not four!) allocations of data-type `Tuple2(Int, Int)` is required to calculate whole the module.
 
 In this way, an arbitrary Emfrp's module has limits of allocations for all data-types.
-So Emfrp compiler can statically allocate data-types' memory on data-area by its limits.
+So Emfrp compiler can statically allocate data-types' memory on static-area by its limits.
