@@ -44,7 +44,7 @@ To work program with time-varying values, primitive (non-composed) time-varying 
 For example, the above True/False time-varying value of mouse click must be associated to *Input* code of handling event of mouse click.
 
 And assume that you want to display the above time-varying value such that number of times mouse is clicked,
-this must be associated to *Output* code of printing on display.
+this must be associated to *Output* code to print integer on display.
 
 ## FRP Benefits
 
