@@ -33,8 +33,8 @@ Let's show that by an example:
 ```
 module Example
 in
-  inputA : Int, inputB : Int,
-  inputC : Int, inputD : Int
+  inputA : Int,
+  inputB : Int
 out
   z
 use
