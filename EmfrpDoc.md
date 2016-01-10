@@ -78,7 +78,7 @@ A bit more detailed example is shown later (in Module/Material section).
 
 ### type definition
 This defines polymorphic algebraic data type.
-But note that defining recursive data type is not allowed in Emfrp.
+Note that defining recursive data type is not allowed in Emfrp.
 This constraint is for the Emfrp's property of using only fixed-size memory.
 ```
 type Maybe[a] = Just(a) | Nothing
@@ -92,7 +92,7 @@ data x : (Int, Int) = (1, 2)
 
 ### func definition
 This defines polymorphic function.
-But note that defining recursive function is not allowed and function is not first-class in Emfrp.
+Note that defining recursive function is not allowed and function is not first-class in Emfrp.
 This constraint is for the Emfrp's properties of using only fixed-size memory and keeping runtime stability.
 ```
 func square(i) = i * i
@@ -154,7 +154,7 @@ infixl 6 ++
 ```
 Same as Haskell, `infix`, `infixl`, `infixr` mean non-associative, left-associative,
 right-associative, respectively.
-And priority can be set from 1 to 9.
+Priority can be set from 1 to 9.
 
 By quoting by back-quote, you can use normal 2-arg function as binary-operator.
 ```
@@ -224,16 +224,14 @@ func f(a) = a == 0 of True -> -1, False -> 1
 
 ## PrimType and PrimFunc
 
-`Int` is type but not algebraic data type.
-So `Int` is premitive-type and user can define arbitrary premitive-type as following.
+`Int` is type but not algebraic data type so `Int` is premitive-type and user can define arbitrary premitive-type as following.
 ```
 primtype Int = c{ int }
 primtype Double = c{ double }
 ```
 First definition means `Int` is compiled into C-language as `int`.
 
-Operator `+` is function but cannot be expressed as Emfrp's expression.
-So `+` is primitive-function and user can define arbitrary primitive-function as following.
+Operator `+` is function but cannot be expressed as Emfrp's expression so `+` is primitive-function and user can define arbitrary primitive-function as following.
 ```
 primfunc + (a : Int, b : Int) : Int = c{ a + b }, ruby{ a + b }
 ```
@@ -390,4 +388,4 @@ $ ./a.out
 ### Compile & Execute on microcomputer
 Do almost the same with above.
 Just write IO code in `MyModuleMain.c` as suitable for your embedded system.
-And compile C-programs by your embedded system's C-Compiler.
+Compile the C-programs by your embedded system's C-Compiler.
