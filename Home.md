@@ -1,4 +1,4 @@
-# Emfrp Wiki
+# Programming Language Emfrp
 
 ## Abstract
 * [Emfrp Features](https://github.com/sawaken/emfrp/wiki/EmfrpFeat)
