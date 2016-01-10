@@ -5,7 +5,7 @@
 This chapter explains the Emfrp's role on developing embedded systems.
 
 All you (programmer) need to do are:
-* writing Emfrp module which is code of system's logic along with FRP abstraction and
+* writing Emfrp module which is the code of system's logic along with FRP abstraction and
 * writing IO code in C/C++.
 
 What Emfrp's compiler does are:
@@ -18,7 +18,7 @@ Following image is visualization of these.
 
 ## Emfrp Module
 
-When seen from outside, module is something like function having multiple inputs, multiple outputs, and memory of states.
+When seen from outside, the module is something like function having multiple inputs, multiple outputs, and memory of states.
 
 As an example, `Sum` module which accumulates input values can be defined:
 
@@ -27,14 +27,14 @@ As an example, `Sum` module which accumulates input values can be defined:
 
 Note that this module implicitly has memory of state which is output value of last time.
 
-Behavior of `Sum` module can be illustrated as follows:
+The behavior of `Sum` module can be illustrated as follows:
 
 ![Sum module's behavior](./images/whats_module.png)
 
 
 ## Make `Sum` module and Run it on PC
 
-Open text editor and write following code.
+Open your text editor and write following code.
 ([You can use *syntax-highlight* on TextMate or Atom.](https://github.com/sawaken/emfrp.tmbundle))
 ```
 module Sum
