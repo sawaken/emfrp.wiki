@@ -1,21 +1,19 @@
 # Comparing With Elm
 
-Both Elm and Emfrp are pure functional language because they have referential transparency.
-And both they have type-safety.
+Both Elm and Emfrp are pure functional language because they have referential transparency and they have type-safety.
 The crucial difference between Elm and Emfrp is whether its language-design follows lambda-calculus or not.
 Elm can be a subspecies of Haskell, one of the most successful pure functional language which follows lambda-calculus.
 On the other hand, Emfrp is not following lambda-calculus.
 Lambda-calculus is so powerful and has a great potential, but it is not suitable for use on small embedded-systems without wealth amount of memory.
 This is because dynamic memory-allocation and GC for it are necessary for practical lambda-calculus and that costs high amount of memory.
-So Emfrp throws lambda-calculus away and choices a language design which doesn't require dynamic memory-allocation.
+Emfrp throws lambda-calculus away and choices a language design which doesn't require dynamic memory-allocation.
 
 It may seem that doing FRP with this design-choice is reckless at first glance.
-But in fact, core benefits from FRP don't depend on lambda-calculus.
-And expressions depending on dynamic memory-allocation such as using linked-list are not needed for essential reactive programming.
+In fact, core benefits from FRP don't depend on lambda-calculus.
+Expressions depending on dynamic memory-allocation such as using linked-list are not needed for essential reactive programming.
 
 Target environments that Elm and Emfrp suppose respectively are different.
-Elm targets Web-browsers and Emfrp targets small embedded-systems.
-So it is meaningless to discuss which method is better.
+Elm targets Web-browsers and Emfrp targets small embedded-systems so it is meaningless to discuss which method is better.
 In this page, I simply compare how to handle time-varying values in Elm and Emfrp.
 (Elm and Emfrp call time-varying value as Signal and Node respectively.)
 
@@ -97,7 +95,7 @@ void Output(int* a, int* b) {
 
 ## Instantiating Signal/Node from template
 * In Elm, Signal is semi-first-class object and can appear on function' returning value or argument values.
-So user can define function which generates Signal with arbitrary template.
+User can define function which generates Signal with arbitrary template.
 ```
 Template: function returning signal
 Instantiating: function-applying
@@ -137,7 +135,7 @@ newnode y = MyTemplate(n2, 200)
 
 ## Sampling last-time value of arbitrary Signal/Node
 * Elm cannot get last-time value of arbitrary Signal directly.
-So the Elm user who wants to do this are forced to do strange hack.
+The Elm user who wants to do this are forced to do strange hack.
 ```
 x : Signal Int
 x = ...
