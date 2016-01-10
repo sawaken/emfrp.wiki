@@ -12,7 +12,7 @@ What Emfrp's compiler does are:
 * reading Emfrp module code you wrote and compile it into ANSI-C src-file and
 * generating C src-file including main-function for you to write IO code.
 
-Following image is visualization of these.
+The following image is visualization of these.
 
 ![Emfrp's architecture](./images/emfrp_lifecycle.png)
 
