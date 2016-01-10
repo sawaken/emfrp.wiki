@@ -3,12 +3,12 @@
 Programming to handle *timing* is a complicated and stressful task for programmers.
 This is because the programs handling *timing* are hard to be written as simple input-process-output pattern.
 If a program is written as simple input-process-output pattern, it can be easily tested by giving input of test-case and checking processed output.
-But the programs handling *timing* implemented by *call-backs* or *pollings* have IO codes scattered in whole program, so that it is hard to test such programs by giving certain input.
+The programs handling *timing* implemented by *call-backs* or *pollings* have IO codes scattered in whole program, so that it is hard to test such programs by giving certain input.
 Untestable programs are hotbeds of bugs and hard to be maintain. This is why programming to handle *timing* is a hard task.
 
 *Functional Programming (FP)* is one way to write programs as input-process-output pattern.
-But it is hard to handle *timing* with only FP abstraction.
-So *Functional Reactive Programming (FRP)* is originally invented by Conal Elliott in 1997 to handle *timing* easily with FP abstraction.
+However, it is hard to handle *timing* with only naive FP abstraction.
+*Functional Reactive Programming (FRP)* is originally invented by Conal Elliott in 1997 to handle *timing* easily with FP abstraction.
 
 ## FRP Concepts
 
@@ -43,11 +43,8 @@ To work program with time-varying values, primitive (non-composed) time-varying 
 
 For example, the above True/False time-varying value of mouse click must be associated to *Input* code of handling event of mouse click.
 
-And assume that you want to display the above time-varying value such that number of times mouse is clicked,
+Assume that you want to display the above time-varying value such that number of times mouse is clicked,
 this must be associated to *Output* code to print integer on display.
 
 ## FRP Benefits
-
-The above FRP concepts may sound roundabout and there is no need to use layer of time-varying value between program's IO code and other logic code.
-
-But by putting the layer, program's logic code can be separated complicated IO code and written as input-process-output code which can be tested.
+By putting the layer, program's logic code can be separated complicated IO code and written as input-process-output code which can be tested.
