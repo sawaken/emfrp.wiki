@@ -8,7 +8,7 @@ All you (programmer) need to do are:
 * writing Emfrp module which is code of system's logic along with FRP abstraction and
 * writing IO code in C/C++.
 
-And what Emfrp's compiler does are:
+What Emfrp's compiler does are:
 * reading Emfrp module code you wrote and compile it into ANSI-C src-file and
 * generating C src-file including main-function for you to write IO code.
 
@@ -46,14 +46,14 @@ node init[0] sum = sum@last + inp
 ```
 Finishing to write, save it as `Sum.mfrp`.
 
-And then, compile it by `emfrp`.
+Then, compile it by `emfrp`.
 ```
 $ emfrp Sum.mfrp
 ```
 
 `Sum.c`, `Sum.h` and `SumMain.c` ought to be generated on current directory.
 
-And then, open `SumMain.c` and confirm following code is generated.
+The, open `SumMain.c` and confirm following code is generated.
 ```
 #include "Sum.h"
 
@@ -68,7 +68,7 @@ int main() {
 }
 ```
 
-And then, write IO code as follows.
+Write IO code as follows.
 ```
 #include "Sum.h"
 #include <stdio.h>
@@ -84,12 +84,12 @@ int main() {
 }
 ```
 
-And then, compile `Sum.c` and `SumMain.c` by C-compiler.
+Compile `Sum.c` and `SumMain.c` by C-compiler.
 ```
 $ cc Sum.c SumMain.c
 ```
 
-And then, try to execute compiled binary.
+Execute compiled binary.
 ```
 $ ./a.out
 ```
@@ -121,7 +121,7 @@ use
   Std
 ```
 
-And then, define some data-types and functions for comfortable programming.
+Then, define some data-types and functions for comfortable programming.
 ```
 type Mode = Normal | Edit
 type TPos = HPos | MPos | SPos
@@ -150,7 +150,7 @@ func roundingTime(t, dh, dm, ds) = {
 }
 ```
 
-And then, define nodes about *timing*.
+Define nodes about *timing*.
 ```
 # mod-10 counter incremented by every 100ms
 node init[0] counter : Int =
@@ -165,7 +165,7 @@ node flash : Bool =
   counter < 5
 ```
 
-And next, define nodes about *time-set mode*.
+Define nodes about *time-set mode*.
 ```
 # time-varying value representing current time-set mode
 node init[Normal] curMode : Mode =
@@ -176,7 +176,7 @@ node init[HPos] curPos : TPos =
   if btnNext@last `positiveEdge` btnNext then curPos@last.nextPos else curPos@last
 ```
 
-And next, define nodes about editing time-set.
+Define nodes about editing time-set.
 ```
 # time-varying value representing diffs to add to current time.
 node (dh, dm, ds) : (Int, Int, Int) =
