@@ -6,7 +6,7 @@ Top-level elements in Emfrp are simply compiled into C code as follows:
 ![basic Assignment](./images/basical_compiling.png)
 
 Note that Emfrp's functions and types are *polymorphic* but C's are *monomorphic*.
-So the compiler converts an Emfrp's polymorphic function/type into C's multiple monomorphic functions/structs as it is instantiated.
+The compiler converts an Emfrp's polymorphic function/type into C's multiple monomorphic functions/structs as it is instantiated.
 
 ## Expressions
 In expression level, there are no big gaps between Emfrp and C.
@@ -15,7 +15,7 @@ It is, however, desirable for great performance to implement some optimizing pro
 ## FRP Runtime-process
 FRP runtime-process is simple too.
 In Emfrp, dependencies of time-varying values are expressed by (non-circular) directed-graph.
-So nodes can be statically sorted by order of evaluation.
+Nodes can be statically sorted by order of evaluation.
 For example, in case of a directed-graph illustrated by following image,
 nodes can be sorted as `a -> c -> e -> b -> f -> d`.
 
@@ -57,7 +57,7 @@ And, following facts are able to say:
 * When calculating node `y`, only the calculated value of node `x` needs to be held.
 * When calculating node `z`, only the calculated value of node `y` needs to be held.
 
-So it is able to say that only three (not four!) allocations of data-type `Tuple2(Int, Int)` is required to calculate whole the module.
+From the above, it is able to say that only three (not four!) allocations of data-type `Tuple2(Int, Int)` is required to calculate whole the module.
 
 In this way, an arbitrary Emfrp's module has limits of allocations for all data-types.
-So Emfrp compiler can statically allocate data-types' memory on static-area by its limits.
+Therefor, Emfrp compiler can statically allocate data-types' memory on static-area by its limits.
