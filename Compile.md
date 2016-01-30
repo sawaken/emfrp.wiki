@@ -1,7 +1,7 @@
 # Compiling To ANSI-C
 
 ## Top-level Elements
-Top-level elements in Emfrp are simply compiled into C code as follows:
+Top-level elements in Emfrp are simply compiled into C's elements as follows:
 
 ![basic Assignment](./images/basical_compiling.png)
 
@@ -10,11 +10,11 @@ The compiler converts an Emfrp's polymorphic function/type into C's multiple mon
 
 ## Expressions
 In expression level, there are no big gaps between Emfrp and C.
-It is, however, desirable for great performance to implement some optimizing process on current Emfrp's compiler.
+It is, however, desirable for a great performance to implement some additional optimizing processes on current(v0.1.2) Emfrp's compiler.
 
 ## FRP Runtime-process
-FRP runtime-process is simple too.
-In Emfrp, dependencies of time-varying values are expressed by (non-circular) directed-graph.
+The FRP runtime-process is simple too.
+In Emfrp, dependencies of time-varying values are expressed by a directed-asyclic-graph(DAG).
 Nodes can be statically sorted by order of evaluation.
 For example, in case of a directed-graph illustrated by following image,
 nodes can be sorted as `a -> c -> e -> b -> f -> d`.
@@ -25,7 +25,7 @@ If nodes are sorted, all runtime-process should do is evaluate nodes in that ord
 
 ## Allocation For Data-types
 Instances of Emfrp's data-types' entities are not allocated on either stack-area or heap-area.
-They are allocated on static-area as global variables.
+They are allocated on static-area.
 This is possible because Emfrp doesn't allow recursive data-types and recursive function-calls.
 In other words, an arbitrary Emfrp's module has limits of allocations for all data-types.
 
