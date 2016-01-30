@@ -2,15 +2,15 @@
 
 ## Emfrp Architecture
 
-This chapter explains the Emfrp's role on developing embedded systems.
+This chapter explains the Emfrp's roles on developing embedded systems.
 
 All you (programmer) need to do are:
 * writing Emfrp module which is the code of system's logic along with FRP abstraction and
 * writing IO code in C/C++.
 
 What Emfrp's compiler does are:
-* reading Emfrp module code you wrote and compile it into ANSI-C src-file and
-* generating C src-file including main-function for you to write IO code.
+* reading the Emfrp module code you wrote and compile it into an ANSI-C src-file and
+* generating an ANSI-C src-file including a main-function for you to write IO code.
 
 The following image is visualization of these.
 
@@ -18,7 +18,7 @@ The following image is visualization of these.
 
 ## Emfrp Module
 
-When seen from outside, the module is something like function having multiple inputs, multiple outputs, and memory of states.
+When seen from outside, the module is a something like function having multiple inputs, multiple outputs, and memory of states.
 
 As an example, `Sum` module which accumulates input values can be defined:
 
@@ -51,7 +51,7 @@ Then, compile it by `emfrp`.
 $ emfrp Sum.mfrp
 ```
 
-`Sum.c`, `Sum.h` and `SumMain.c` ought to be generated on current directory.
+`Sum.c`, `Sum.h` and `SumMain.c` ought to be generated on your current directory.
 
 The, open `SumMain.c` and confirm following code is generated.
 ```
@@ -97,14 +97,14 @@ $ ./a.out
 By feeding inputs `1`, `2`, `3`..., you will see same output with former illustration.
 
 ## Make more nontrivial example (digital clock)
-Let's make digital clock application such as:
+Let's make a digital clock application such as:
 
 <iframe width="350" height="600" src="https://www.youtube.com/embed/Fah2iJAaouo" frameborder="0" allowfullscreen></iframe>
 [https://www.youtube.com/watch?v=Fah2iJAaouo](https://www.youtube.com/watch?v=Fah2iJAaouo)
 
 (More detailed application-spec is [here](https://github.com/sawaken/emfrp/tree/develop/examples/LCDClock).)
 
-In following explanation, if you have any questions about Emfrp's syntax, see [Emfrp documentation](https://github.com/sawaken/emfrp/wiki/EmfrpDoc).
+In the following explanation, if you have any questions about Emfrp's syntax, see [Emfrp documentation](https://github.com/sawaken/emfrp/wiki/EmfrpDoc).
 
 At first, define module's IO.
 ```
@@ -176,7 +176,7 @@ node init[HPos] curPos : TPos =
   if btnNext@last `positiveEdge` btnNext then curPos@last.nextPos else curPos@last
 ```
 
-Define nodes about editing time-set.
+Define the nodes for setting time.
 ```
 # time-varying value representing diffs to add to current time.
 node (dh, dm, ds) : (Int, Int, Int) =
@@ -189,7 +189,7 @@ node (dh, dm, ds) : (Int, Int, Int) =
     (0, 0, 0)
 ```
 
-Finally, define nodes of current time and need of masking.
+Finally, define the nodes representing current time and need of masking.
 ```
 # time-varying value representing current time
 node init[Time(0, 0, 0)] Time(hour, min, sec) as curTime =
@@ -209,9 +209,9 @@ node (maskHour, maskMin, maskSec) =
     (False, False, False)
 ```
 
-Finished writing all of above codes in one file, save the file as `LCDClock.mfrp` and compile it by `emfrp`.
+Finished writing all of the above codes in one file, save the file as `LCDClock.mfrp` and compile it by `emfrp`.
 
-Next, open generated file `LCDClockMain.c` and write IO code in C/C++ to fit in your target embedded system.
+Next, open a generated file `LCDClockMain.c` and write IO code in C/C++ to fit in your target embedded system.
 
 Following is one example IO code for *mbed LPC1768* with application board.
 ```
@@ -259,6 +259,6 @@ int main() {
 }
 ```
 
-As finishing, compile `LCDClock.c` and `LCDClockMain.c` by your embedded systems's C/C++ compiler and write compiled binary to the system.
+As finishing, compile `LCDClock.c` and `LCDClockMain.c` by C/C++ compiler for your embedded systems and write compiled binary to the system.
 
-It may work as former video.
+It may work as the former video.
