@@ -12,7 +12,7 @@ Thus, the word *small* here means being in the environment on which only C/C++ l
 By limiting the targets to *small* systems, it is possible to introduce more simple and overhead-less FRP style to the development of embedded systems by discarding likely (but unnecessary) FP's flexibility.
 
 ## The Emfrp's Position In The FRP's Industry
-*Fran*, *Yampa*, *Elm*, and other existing Haskell-oriented FRP solutions have been trying to abstract time-varying values as instances of type-classes such as *Monad* and *Functor* to handle them in the conventional functional-field and they sometimes use directed-graph to explain how to work their structures.
+*Fran*, *Yampa*, *Elm*, and other existing Haskell-oriented FRP solutions have been trying to abstract time-varying values as instances of type-classes such as *Monad* or *Arrow* to handle them in the conventional functional-field and they sometimes use directed-graph to explain how to work their structures.
 
 However, FRP's essence doesn't rely on complicated functional (mathmatical) abstraction.
 What FRP essentially wants to do is just describing dependencies of time-varying value as directed-graph.
