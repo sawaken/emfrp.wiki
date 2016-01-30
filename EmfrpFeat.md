@@ -34,7 +34,7 @@ Emfrp is an example of the good practical FRP solutions putting a distance from 
 
 ## Features Of Emfrp Architecture
 
-* Emfrp code is compiled to ANSI-C (C89) code without any GC-system and dependencies of standard libraries (such as `stdlib.h`).
+* Emfrp code is compiled to ANSI-C (C89) code without dynamic GC-system and dependencies of standard libraries (such as `stdlib.h`).
 * Programmers can write arbitrary IO code depended on the system's architecture by C/C++.
 * Programmers have right to edit main-function freely.
 * Both *time-leaks* and *space-leaks* never occur.
