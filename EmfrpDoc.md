@@ -79,22 +79,22 @@ newnode a, b = SubModule(x, x + 1)
 A bit more detailed example is shown later (in Module/Material section).
 
 ### type definition
-This defines polymorphic algebraic data type.
-Note that defining recursive data type is not allowed in Emfrp.
+This defines a polymorphic algebraic data type.
+Note that defining recursive data types is not allowed in Emfrp.
 This constraint is for the Emfrp's property of using only fixed-size memory.
 ```
 type Maybe[a] = Just(a) | Nothing
 type Tuple2[a, b] = Tuple2(a, b)
 ```
 
-Type specification and constructor of (arg1, arg2, ..., argN) is available as syntax sugar of TupleN.
+The notation `(arg1, arg2, ..., argN)` is available for type-names or constructors instead of `TupleN(arg1, arg2, ..., argN)`
 ```
 data x : (Int, Int) = (1, 2)
 ```
 
 ### func definition
-This defines polymorphic function.
-Note that defining recursive function is not allowed and function is not first-class in Emfrp.
+This defines a polymorphic function.
+Note that defining recursive functions is not allowed and functions are not first-class in Emfrp.
 This constraint is for the Emfrp's properties of using only fixed-size memory and keeping runtime stability.
 ```
 func square(i) = i * i
@@ -105,7 +105,7 @@ You can attach type-annotations for function's parameter and/or body.
 func square(i : Int) : Int = i * i
 func id(x : a) : a = x
 ```
-Note that defining 0-arg function is not allowed.
+Note that defining 0-arg functions is not allowed.
 
 ### data definition
 This defines monomorphic global constant value.
@@ -130,13 +130,13 @@ func inc(i) = i + 1
 data two = inc(1)
 ```
 
-As syntax sugar, method-like calling is supported.
+As syntax sugar, the method-like calling is supported.
 ```
 <arg1-expression>.<func-name>(<rest-arg-expression>*)
 <arg1-expression>.<func-name>
 ```
 
-Thus, following three function calls have same semantics.
+Thus, the following three function calls have the same semantics.
 ```
 inc(1)
 1.inc()
@@ -144,37 +144,36 @@ inc(1)
 ```
 
 ### Operator
-Operator is function.
-If 2-arg function is defined with name containing only symbol-chars, it behaves as binary-operator.
+An operator is a function.
+If a 2-arg function is defined with the name containing only symbol-chars, it behaves as a binary-operator.
 ```
 func ++(a, b) = a + a + b + b
 data x = 1 ++ 2
 ```
-You can set order of binary-operator by `infix`, `infixl`, `infixr` definitions.
+You can set the order of binary-operator by `infix`, `infixl`, `infixr` definitions.
 ```
 infixl 6 ++
 ```
-Same as Haskell, `infix`, `infixl`, `infixr` mean non-associative, left-associative,
-right-associative, respectively.
-Priority can be set from 1 to 9.
+Same as the Haskell's notation, `infix`, `infixl` and `infixr` mean non-associative, left-associative and right-associative respectively.
+The priority can be set from 1 to 9.
 
-By quoting by back-quote, you can use normal 2-arg function as binary-operator.
+By quoting by the back-quote, you can use a normal 2-arg function as a binary-operator.
 ```
 func add(a, b) = a + b
 infix 6 `add`
 data x = 1 `add` 2
 ```
 
-You can also unary-operator as follows:
+You can use also unary-operators as follows:
 ```
 func @!(x : Bool) = if x then False else True
 data x = !True
 ```
-Note that `@` has special meaning to define unary-operator.
-(In fact, `@` doesn't have special meaning here so that `!True` is just converted as `@!(True)`.)
+Note that `@` has the special meaning to define an unary-operator.
+(In fact, `@` doesn't have special meaning here so that `!True` is just pre-converted to `@!(True)`.)
 
 ### Pattern match
-Nesting pattern match is available.
+Nesting pattern matches are available.
 
 One notation:
 ```
@@ -203,10 +202,10 @@ To use non-complete patterns is not allowed.
 # invalid expression
 m of Just(x) -> x
 ```
-Note that checking non-completeness of patterns is not implemented currently (as of v0.1.1).
+Note that the process of checking the pattern's non-completeness is not implemented currently (as of v0.1.2).
 
 ### Let-expression and If-expression
-You can define local-value by Let-expression.
+You can define local-values by the let-expression.
 ```
 data x = {
   foo = 1 + 1
@@ -215,29 +214,29 @@ data x = {
 }
 ```
 
-If-expression is also supported:
+The if-expression is also supported:
 ```
 func f(a) = if a == 0 then -1 else 1
 ```
-And this is just syntax sugar of:
+And this is a just syntax sugar of:
 ```
 func f(a) = a == 0 of True -> -1, False -> 1
 ```
 
 ## PrimType and PrimFunc
 
-`Int` is type but not algebraic data type so `Int` is premitive-type and user can define arbitrary premitive-type as following.
+`Int` is a type but not an algebraic data type so `Int` is a premitive type and user can define arbitrary premitive types as follows.
 ```
 primtype Int = c{ int }
 primtype Double = c{ double }
 ```
-First definition means `Int` is compiled into C-language as `int`.
+The first definition means `Int` is compiled into C-language as `int`.
 
-Operator `+` is function but cannot be expressed as Emfrp's expression so `+` is primitive-function and user can define arbitrary primitive-function as following.
+Operator `+` is a function but cannot be expressed as an Emfrp's expression so `+` is a primitive function and user can define arbitrary primitive functions as follows.
 ```
 primfunc + (a : Int, b : Int) : Int = c{ a + b }, ruby{ a + b }
 ```
-This means Emfrp's expression `a + b` is compiled into C-language as `a + b` and interpreted by Ruby as `a + b` too.
+This means an Emfrp's expression `a + b` is compiled into C-language as a C's expression `a + b` and interpreted by Ruby as `a + b`.
 
 ## Module and Material
 
@@ -323,7 +322,7 @@ Expected: 3
 Actual:   2
 ```
 
-You can find list of all available commands and their usages by typing `:commands` on emfrpi console.
+You can find the list of all available commands and their usages by typing `:commands` on emfrpi console.
 
 ## Comment and Embedded-command
 From keyword `#` to end-of-line is treated as comment.
