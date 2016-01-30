@@ -24,5 +24,5 @@ By Emfrp, you can write beautiful and testable programs for your embedded system
 ## Image
 ![sample source code and product](https://github.com/sawaken/emfrp/wiki/images/top.jpg)
 * A short commentary for this application is in [here](https://github.com/sawaken/emfrp/wiki/Tutorial).
-* The application spec and source code is in [here](https://github.com/sawaken/emfrp/tree/develop/examples/LCDClock).
+* The application spec and source code is [here](https://github.com/sawaken/emfrp/tree/develop/examples/LCDClock).
 * A syntax-highlighting tool for Atom and TextMate is available from [here](https://github.com/sawaken/emfrp.tmbundle).
