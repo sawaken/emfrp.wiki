@@ -1,4 +1,7 @@
-# Functional Reactive Programming Language Emfrp
+# Emfrp wiki
+Emfrp is a Functional Reactive Programming (FRP) Language for small-scale embedded systems.
+
+By Emfrp, you can write beautiful and testable programs for your embedded system.
 
 ## Abstract
 * [Emfrp Features](https://github.com/sawaken/emfrp/wiki/EmfrpFeat)
@@ -20,6 +23,6 @@
 
 ## Image
 ![sample source code and product](https://github.com/sawaken/emfrp/wiki/images/top.jpg)
-* Short commentary is in [here](https://github.com/sawaken/emfrp/wiki/Tutorial).
-* Application spec and source code is [here](https://github.com/sawaken/emfrp/tree/develop/examples/LCDClock).
-* Syntax highlight for Atom and TextMate is available from [here](https://github.com/sawaken/emfrp.tmbundle).
+* A short commentary for this application is in [here](https://github.com/sawaken/emfrp/wiki/Tutorial).
+* The application spec and source code is in [here](https://github.com/sawaken/emfrp/tree/develop/examples/LCDClock).
+* A syntax-highlighting tool for Atom and TextMate is available from [here](https://github.com/sawaken/emfrp.tmbundle).
