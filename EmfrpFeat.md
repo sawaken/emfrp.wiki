@@ -6,7 +6,7 @@ Emfrp is a something to introduce the methodology of *Functional Reactive Progra
 
 Why a note *small* is added above is because there are already more suitable solutions to do FRP on *non-small* embedded systems which can be developed with arbitrary programming languages.
 For example, an embedded system developed in Java can use a library named *RxJava* to do (non-pure style) FRP.
-If you can choice your favorite programming language, you can even use *Haskell* and its FRP libraries such as *Netwire* and *FRPNow* to develop your embedded system with FRP.
+If you can choice your favorite programming language, you can even use *Haskell* and its FRP libraries such as *Netwire* and *FRPNow* to develop your embedded system by FRP.
 
 Thus, the word *small* here means being in the environment on which only C/C++ language can be used without OS.
 By limiting the targets to *small* systems, it is possible to introduce more simple and overhead-less FRP style to the development of embedded systems by discarding likely (but unnecessary) FP's flexibility.
