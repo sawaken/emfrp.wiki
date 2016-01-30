@@ -1,16 +1,16 @@
 # Comparing With Elm
 
-Both Elm and Emfrp are pure functional language because they have referential transparency and they have type-safety.
-The crucial difference between Elm and Emfrp is whether its language-design follows lambda-calculus or not.
-Elm can be a subspecies of Haskell, one of the most successful pure functional language which follows lambda-calculus.
+Both Elm and Emfrp are pure functional languages because they have the referential transparency and they are strong-typed.
+The crucial difference between Elm and Emfrp is whether or not its language-design follows lambda-calculus.
+Elm can be a subspecies of Haskell, one of the most successful pure functional languages which follows lambda-calculus.
 On the other hand, Emfrp is not following lambda-calculus.
-Lambda-calculus is so powerful and has a great potential, but it is not suitable for use on small embedded-systems without wealth amount of memory.
-This is because dynamic memory-allocation and GC for it are necessary for practical lambda-calculus and that costs high amount of memory.
-Emfrp throws lambda-calculus away and choices a language design which doesn't require dynamic memory-allocation.
+Lambda-calculus is so powerful and has a great potential, but it is not suitable for the use on small embedded-systems without wealth amount of memory.
+This is because dynamic memory-allocations and the GC for it are necessary for practical lambda-calculus and that costs high amount of memory.
+Emfrp throws lambda-calculus away and choices a language design which doesn't require dynamic memory-allocations.
 
 It may seem that doing FRP with this design-choice is reckless at first glance.
-In fact, core benefits from FRP don't depend on lambda-calculus.
-Expressions depending on dynamic memory-allocation such as using linked-list are not needed for essential reactive programming.
+However, In fact, the core benefits of FRP don't depend on lambda-calculus.
+Expressions depending on dynamic memory-allocations such as using linked-list are not needed for essential reactive programming.
 
 Target environments that Elm and Emfrp suppose respectively are different.
 Elm targets Web-browsers and Emfrp targets small embedded-systems so it is meaningless to discuss which method is better.
@@ -48,7 +48,7 @@ node init[0] x = x@last + inputNode
 
 ## Defining input Signal/Node
 * In Elm, all input signals from Web-browsers are pre-defined.
-There is also `port` syntax to use arbitrary input written in JavaScript in Elm.
+There is also `port` syntax to use arbitrary inputs written in JavaScript in Elm.
 ```
 port myInput : Signal Int
 ```
@@ -57,8 +57,8 @@ port myInput : Signal Int
 myapp.ports.myInput.send(0)
 ```
 
-* In Emfrp, because arbitrary embedded-systems' input cannot be pre-defined,
-user must define application's input and write input-getting code in C-language.
+* In Emfrp, because arbitrary embedded-systems' inputs cannot be pre-defined,
+users must define application's inputs and write IO codes to get inputs in C-language.
 ```
 module MyModule in x : Int, y : Int out o use Std
 ```
@@ -71,14 +71,14 @@ void Input(int* x, int* y) {
 ```
 
 ## Defining output Signal/Node
-* In Elm, output signal is a signal which is assigned global value named `main`.
-Type of output is object representing GUI-object and automatically processed by Elm's runtime system.
+* In Elm, the output signal is a signal assigned to the global value named `main`.
+The type of output is limited only to only types representing GUI-object and automatically processed by the Elm's runtime system.
 ```
 main = lift show x
 ```
 
-* In Emfrp, output is nodes which are nominated on module-definition with `out` keyword.
-Type of output is arbitrary and user needs to write output-process code in C-language.
+* In Emfrp, the output is nodes nominated in module-definition with `out` keyword.
+The type of outputs is arbitrary and users need to write IO codes to process outputs in C-language.
 ```
 module MyModule in x : Int out a, b use Std
 
@@ -94,8 +94,8 @@ void Output(int* a, int* b) {
 ```
 
 ## Instantiating Signal/Node from template
-* In Elm, Signal is semi-first-class object and can appear on function' returning value or argument values.
-User can define function which generates Signal with arbitrary template.
+* In Elm, a Signal is a semi-first-class object and can appear on a returning value or argument values of functions.
+Users can define functions which generate Signals with arbitrary templates.
 ```
 Template: function returning signal
 Instantiating: function-applying
@@ -113,8 +113,8 @@ x = myTemplate s1 100
 y = myTemplate s2 200
 ```
 
-* In Emfrp, Node is not first-class. So user cannot define function on which Node appears.
-Alternatively, Emfrp provides method of modularizing Node-tree and instantiating it.
+* In Emfrp, a Node is not first-class. So users cannot define functions on which Node appears.
+Alternatively, Emfrp provides a method of modularizing a Node-tree and instantiating it.
 ```
 Template: module
 Instantiating: newnode-definition
@@ -133,9 +133,9 @@ newnode x = MyTemplate(n1, 100)
 newnode y = MyTemplate(n2, 200)
 ```
 
-## Sampling last-time value of arbitrary Signal/Node
-* Elm cannot get last-time value of arbitrary Signal directly.
-The Elm user who wants to do this are forced to do strange hack.
+## Sampling the last-time value of an arbitrary Signal/Node
+* Elm cannot get the last-time value of an arbitrary Signal directly.
+Thus, the Elm users who want to do this are forced to do a strange hack.
 ```
 x : Signal Int
 x = ...
