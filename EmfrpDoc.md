@@ -1,12 +1,12 @@
 # Emfrp Documentation
 
-This page is easy documentation of Emfrp language and Emfrp compiler.
+This page is the easy documentation for Emfrp language and Emfrp compiler.
 
 ## Top level definitions
 
 ### in/out declaration
-These appear with `module` declaration and define input and output respectively.
-Type-specification follwing `:` is required for Input-definition.
+These appear with `module` declaration and define inputs and outputs respectively.
+The type-specification follwing `:` is required for Input-definition.
 ```
 module MyModule
 in x : Int, y : Int
@@ -17,20 +17,20 @@ You can optionally attach a type-annotation for a output-definition by same way 
 out a : Int, b : Int
 ```
 
-You can set initial value of input by `()` following name.
+You can set an initial value of an input by `()` following name.
 ```
 in x(0) : Int, y(0) : Int
 ```
-This value is used when input node is referred with `@last` at first-iteration.
+The initial value is used when the input node is referred with `@last` at the first-iteration.
 
 ### use declaration
 `use` declaration can appear after in/out declarations.
-This is declaration to import and use Emfrp's material in the module.
-(Material is mentioned later.)
+This is the declaration to import and use Emfrp's materials in the module.
+(The *material* is mentioned later.)
 ```
 module MyModule in x : Int out y use Std
 ```
-In this case, you declare to use Emfrp's standard library.
+In this case, the Emfrp's standard library (`Std`) is imported.
 
 Multiple materials can be imported.
 ```
@@ -38,32 +38,34 @@ use Std, MyMaterial
 ```
 
 ### node definition
-This defines time-varying value as node of directed-graph by specifying it's parant(s) node or input.
-In following example, node `c` is defined as
-(time-varying value of node `a`) + (time-varying value of node `b`).
+This defines a time-varying value as a node of the directed-graph by specifying the names of its parents.
+The parents are other nodes or inputs.
+In the following example, a node `c` is defined as
+(time-varying value of a node `a`) + (time-varying value of a node `b`).
 ```
 node from[a, b] c = a + b
 ```
-Note that right-side of `=` is arbitrary expression. (Expression is mentioned later.)
+Note that the right-side of `=` is an arbitrary expression. 
+(The *expression* is mentioned later.)
 
-You can use alias of node name by naming at `from` specification.
-Or you can omit whole of `from` specification.
-Thus, following three node-definition have same semantics.
+You can use aliases of the nodes by naming at `from` specification.
+Or you can omit the whole of `from` specification.
+Thus, the following three node-definitions have the same semantics.
 ```
 node from[a, b] c = a + b
 node from[a as x, b as y] c = x + y
 node c = a + b
 ```
 
-You can refer last-time value of arbitrary node.
-Nodes whose last-time value is referred by others should be defined with `init` specification.
+You can refer the last-time value of arbitrary nodes.
+The nodes whose last-time value is referred by others should be defined with `init` specification.
 ```
 node init[0] x = x@last + 1
 node from[x@last as lastX, x] dx = lastX - x
 ```
 
-You can use pattern match at left-side value of node-definition.
-(Pattern match is mentioned later.)
+You can use a pattern match at the left-side value of the node-definition.
+(The *pattern match* is mentioned later.)
 ```
 node init[(0, 0)] (x, y) as pos = if flag then pos@last else (x@last + 1, y@last + 1)
 ```
@@ -239,8 +241,8 @@ This means Emfrp's expression `a + b` is compiled into C-language as `a + b` and
 
 ## Module and Material
 
-Material is used for the purpose of modularizing functions/datas.
-You can define Material file with func/data definitions and use from other Module/Material files.
+The material is used for the purpose of modularizing functions/datas.
+You can define a material file with func/data definitions and use it from other Module/Material files.
 ```
 # Foo.mfrp
 material Foo
@@ -255,17 +257,17 @@ use Foo
 node y = foofoo(x)
 ```
 
-Module is used for the purpose of modularizing FRP.
-Module acts as unit of whole FRP program and also you can instantiate other Modules by newnode-definition.
+The module is used for the purpose of modularizing FRP.
+It acts as a unit of the whole FRP program and a factory generating nodes with a newnode-definition.
 ```
-# MainModule.mfrp
-module MainModule in x : Int out a, b, c, d use Std
-newnode a, b = SubModule(x, x + 1)
-newnode c, d = SubModule(x, x + 2)
+# MyMainModule.mfrp
+module MyMainModule in x : Int out a, b, c, d use Std
+newnode a, b = MySubModule(x, x + 1)
+newnode c, d = MySubModule(x, x + 2)
 ```
 ```
-# SubModule.mfrp
-module SubModule
+# MySubModule.mfrp
+module MySubModule
 in x : Int, y : Int
 out sum, pro
 use Std
@@ -284,8 +286,13 @@ emfrpi:002> HelloWorld
 HelloWorld : HW
 emfrpi:003>
 ```
-You can use statement of `data`, `func`, `type` on emfrpi.
+You can use the statement of `data`, `func`, `type` on emfrpi.
 If you input an expression, emfrpi evaluates it and prints evaluated value with type on emfrpi console.
+```
+$ emfrpi
+emfrpi:001> 1 + 2
+2 : Int
+```
 
 ### Load Module/Material
 ```
@@ -325,7 +332,7 @@ From keyword `#` to end-of-line is treated as comment.
 data x = 1
 ```
 
-By using keyword `#@`, You can embed interpreter's command on program code as follows.
+By using the keyword `#@`, You can embed interpreter's commands on the programs as follows.
 ```
 # MyMaterial.mfrp
 material MyMaterial use Std
@@ -361,7 +368,7 @@ Note that command `:` is last-executed command.
 #@ :assert-equals 2, 1 + 1
 #@ : 4, 2 + 2
 ```
-This two-lines of commands have same semantics with former four-lines of commands.
+This two-lines of commands have the same semantics with the former four-lines of commands.
 
 ## Emfrp Compiler
 
@@ -377,15 +384,14 @@ emfrpi:001> :compile
 
 `MyModule.c`, `MyModule.h`, `MyModuleMain.c` will be generated.
 You need not (and should not) edit `MyModule.c` and `MyModule.h`.
-All you need is open `MyModuleMain.c` and write IO code in C-language.
+All you need is open `MyModuleMain.c` and write IO codes in C-language.
 
-Finally, compile these C-programs by C-Compiler.
+Finally, compile these C-programs by C\C++ compiler.
 ```
 $ cc MyModule.c MyModuleMain.c
 $ ./a.out
 ```
 
 ### Compile & Execute on microcomputer
-Do almost the same with above.
-Just write IO code in `MyModuleMain.c` as suitable for your embedded system.
-Compile the C-programs by your embedded system's C-Compiler.
+Do almost the same above.
+Write IO codes in `MyModuleMain.c` as suitable for your embedded system and compile the C-programs by C/C++ compiler for your embedded system.
