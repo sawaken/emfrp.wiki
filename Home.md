@@ -1,7 +1,7 @@
 # Emfrp wiki
 Emfrp is a Functional Reactive Programming (FRP) Language for small-scale embedded systems.
 
-By Emfrp, you can write beautiful and testable programs for your embedded system.
+You can write beautiful and testable programs for your embedded system with Emfrp.
 
 ## Abstract
 * [Emfrp Features](https://github.com/sawaken/emfrp/wiki/EmfrpFeat)
