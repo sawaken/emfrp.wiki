@@ -8,7 +8,7 @@ Untestable programs are hotbeds of bugs and hard to be maintained. This is why p
 
 *Functional Programming (FP)* is one way to write programs as input-process-output pattern.
 However, it is hard to handle *timing* with the only naive FP abstraction.
-*Functional Reactive Programming (FRP)* is originally invented by Conal Elliott in 1997 to handle *timing* easily with FP abstraction.
+*Functional Reactive Programming (FRP)* is originally invented by Conal Elliott in 1997 to handle *timing* easily within FP abstraction.
 
 ## FRP Concepts
 
