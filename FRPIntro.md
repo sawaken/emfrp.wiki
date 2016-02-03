@@ -48,4 +48,4 @@ Assume that you want to display the above time-varying value such that the numbe
 this must be associated to *Output* code to print integer on display.
 
 ## FRP Benefits
-By putting the layer, program's logic code can be separated from complicated IO code and written as input-process-output code which can be tested.
+By putting a layer between IO codes and others, program's logic codes can be separated from complicated IO codes and written as input-process-output code which can be tested.
