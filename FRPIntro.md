@@ -12,7 +12,7 @@ However, it is hard to handle *timing* with the only naive FP abstraction.
 
 ## FRP Concepts
 
-FRP's essential invention is the fact that to handle *timing* can be regarded as to handle *time-varying value*.
+The FRP's essential invention is a fact that to handle *timing* can be regarded as to handle *time-varying value*.
 The followings are examples of handling *timing*.
 
 * handling event of mouse click
