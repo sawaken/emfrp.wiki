@@ -30,8 +30,8 @@ Thus, these are regarded as:
 It is possible to generate a new time-varying value by composing other time-varying values.
 For example, you can make a time-varying value such that:
 
-    * sensor's value at that moment (when mouse is clicked at that moment)
-    * constant value 0 (when mouse is not clicked at that moment)
+* sensor's value at that moment (when mouse is clicked at that moment)
+* constant value 0 (when mouse is not clicked at that moment)
 
 ### Referring the past value of the time-varying value
 
