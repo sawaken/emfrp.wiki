@@ -21,6 +21,10 @@ You can write beautiful and testable programs for your embedded system with Emfr
 * Tips
 * Recipes
 
+## Paper
+* [Emfrp: A Functional Reactive Programming Language for Small-Scale Embedded Systems](https://github.com/sawaken/emfrp/wiki/datas/CROW2016.pdf)
+([CROW2016](http://2016.modularity.info/track/CROW-2016-papers))
+
 ## Image
 This is an image of the Digital Clock made by Emfrp.
 ![sample source code and product](https://github.com/sawaken/emfrp/wiki/images/top.jpg)
